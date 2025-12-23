@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern Snake Game with smooth animations and advanced features">
+    <title>Snake Game - Modern Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Game Header -->
+        <header class="game-header">
+            <h1 class="game-title">
+                <span class="title-icon">🐍</span>
+                Snake Game
+            </h1>
+            <div class="score-container">
+                <div class="score-item">
+                    <span class="score-label">Score</span>
+                    <span class="score-value" id="score">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-label">High Score</span>
+                    <span class="score-value" id="highScore">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Game Canvas Container -->
+        <div class="game-wrapper">
+            <canvas id="gameCanvas" width="600" height="600"></canvas>
+
+            <!-- Start Screen Overlay -->
+            <div class="overlay" id="startOverlay">
+                <div class="overlay-content">
+                    <h2 class="overlay-title">🐍 Snake Game 🐍</h2>
+                    <p class="overlay-text">Press any arrow key or WASD to start</p>
+                    <div class="controls-info">
+                        <div class="control-item">
+                            <kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd> - Move
+                        </div>
+                        <div class="control-item">
+                            <kbd>Space</kbd> - Pause/Resume
+                        </div>
+                        <div class="control-item">
+                            <kbd>R</kbd> - Restart
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pause Screen Overlay -->
+            <div class="overlay hidden" id="pauseOverlay">
+                <div class="overlay-content">
+                    <h2 class="overlay-title">⏸️ Paused</h2>
+                    <p class="overlay-text">Press Space to resume</p>
+                </div>
+            </div>
+
+            <!-- Game Over Screen Overlay -->
+            <div class="overlay hidden" id="gameOverOverlay">
+                <div class="overlay-content game-over">
+                    <h2 class="overlay-title">💀 Game Over! 💀</h2>
+                    <p class="overlay-text final-score">Final Score: <span id="finalScore">0</span></p>
+                    <p class="overlay-text" id="newHighScore"></p>
+                    <button class="restart-btn" id="restartBtn">
+                        🔄 Play Again
+                    </button>
+                    <p class="overlay-text-small">or press <kbd>R</kbd></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Info Footer -->
+        <footer class="game-info">
+            <div class="info-item">
+                <span class="info-icon">🎯</span>
+                <span>Eat food to grow and score points</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">⚡</span>
+                <span>Speed increases as you progress</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">💥</span>
+                <span>Avoid walls and yourself!</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
